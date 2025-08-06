@@ -1,24 +1,85 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+### Installation and Setup
 
-Things you may want to cover:
+1.  **Install Ruby gems:**
+    ```bash
+    bundle install
+    ```
+2.  **Create the database:**
+    ```bash
+    rails db:create
+    ```
+3.  **Run migrations to set up the schema:**
+    ```bash
+    rails db:migrate
+    ```
+4.  **Run API server:**
+    ```bash
+    rails server
+    ```
 
-* Ruby version
+---
 
-* System dependencies
+### Running Tests
 
-* Configuration
+1.  **Run all tests with detailed formatter:**
+    ```bash
+    rspec -fd
+    ```
 
-* Database creation
+---
 
-* Database initialization
+### API Endpoints
 
-* How to run the test suite
+Use `curl` to interact with the following endpoints.
 
-* Services (job queues, cache servers, search engines, etc.)
+#### **Create Pets**
 
-* Deployment instructions
+-   **Create a Dog:**
+    ```bash
+    curl -X POST http://localhost:3000/api/v1/pets \
+    -H "Content-Type: application/json" \
+    -d '{
+    "pet": {
+    "type": "Dog",
+    "tracker_type": "medium",
+    "owner_id": 456,
+    "in_zone": false
+    }
+    }'
+    ```
 
-* ...
+-   **Create a Cat:**
+    ```bash
+    curl -X POST http://localhost:3000/api/v1/pets \
+    -H "Content-Type: application/json" \
+    -d '{
+    "pet": {
+    "type": "Cat",
+    "tracker_type": "small",
+    "owner_id": 123,
+    "in_zone": true,
+    "lost_tracker": false
+    }
+    }'
+    ```
+
+#### **Read Pets**
+
+-   **List all pets:**
+    ```bash
+    curl -X GET http://localhost:3000/api/v1/pets
+    ```
+
+-   **Get a pet by ID:**
+    ```bash
+    curl http://localhost:3000/api/v1/pets/1
+    ```
+
+#### **Get Statistics**
+
+-   **Get pets out of zone stats:**
+    ```bash
+    curl -X GET http://localhost:3000/api/v1/pets/out_of_zone_stats
+    ```
