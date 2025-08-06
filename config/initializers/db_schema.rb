@@ -2,7 +2,6 @@
 
 if Rails.env.development? || Rails.env.test?
   ActiveRecord::MigrationContext.new(
-    ActiveRecord::Migrator.migrations_paths,
-    ActiveRecord::SchemaMigration
+    ActiveRecord::Migrator.migrations_paths
   ).migrate
 end

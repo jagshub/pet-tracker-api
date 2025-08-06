@@ -35,6 +35,7 @@ group :development, :test do
   gem 'rubocop-performance'
   gem 'rubocop-rails'
   gem 'rubocop-rspec'
+  gem 'faker', '~> 2.0'
 end
 
 # Testing gems

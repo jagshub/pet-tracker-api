@@ -34,3 +34,6 @@
 
 # Ignore sqllite db files
 db/development.sqlite3*
+
+DS_Store
+/.idea
