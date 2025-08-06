@@ -1,15 +1,23 @@
 default: &default
   adapter: sqlite3
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+#  pool: 1
   timeout: 5000
 
+# Faced problems with in-memory sqllite,
+# error was: ActiveRecord::PendingMigrationError:\"\\n\\nMigrations are pending.
+# Tried some solutions to load schema in
+#  1. development.rb, config.after_initialize
+#  2. in a initializer and in a middleware , but still same error
+#  3. Even used a middleware to load database
+#  4. Tried single worker, single database pool.
 development:
   <<: *default
-  database: ":memory:"
+  database: db/development.sqlite3
 
 test:
   <<: *default
-  database: ":memory:"
+  database: db/development.sqlite3
 
 production:
   <<: *default
