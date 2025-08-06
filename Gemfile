@@ -30,12 +30,12 @@ group :development, :test do
   # Speed up boot process with bootsnap
   gem 'bootsnap', require: false
   gem 'factory_bot_rails', '~> 6.0'
+  gem 'faker', '~> 2.0'
   gem 'rspec-rails', '~> 6.0'
   gem 'rubocop', '~> 1.50'
   gem 'rubocop-performance'
   gem 'rubocop-rails'
   gem 'rubocop-rspec'
-  gem 'faker', '~> 2.0'
 end
 
 # Testing gems

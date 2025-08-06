@@ -3,6 +3,8 @@
 module Api
   module V1
     class PetsController < ApplicationController
+      before_action :set_pet, only: [:show]
+
       def create
         result = PetCreationService.new(pet_params).call
 
@@ -18,12 +20,20 @@ module Api
         render json: pets
       end
 
-      def outside_zone_summary
+      def show
+        render json: @pet
+      end
+
+      def out_of_zone_stats
         summary = OutsideZoneSummaryService.call
         render json: summary
       end
 
       private
+
+      def set_pet
+        @pet = Pet.find(params[:id])
+      end
 
       def pet_params
         params.require(:pet).permit(:type, :tracker_type, :owner_id, :in_zone, :lost_tracker)
