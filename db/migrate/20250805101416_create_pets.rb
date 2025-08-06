@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# db/migrate/xxxx_create_pets.rb
 class CreatePets < ActiveRecord::Migration[7.1]
   def change
     create_table :pets do |t|
