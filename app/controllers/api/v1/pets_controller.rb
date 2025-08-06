@@ -4,19 +4,12 @@ module Api
   module V1
     class PetsController < ApplicationController
       def create
-        pet_class_name = params.dig(:pet, :type)&.classify
+        result = PetCreationService.new(pet_params).call
 
-        if Object.const_defined?(pet_class_name)
-          pet_class = pet_class_name.constantize
-          pet = pet_class.new(pet_params)
-
-          if pet.save
-            render json: { message: 'Pet data received successfully.' }, status: :created
-          else
-            render json: { errors: pet.errors }, status: :unprocessable_entity
-          end
+        if result[:success]
+          render json: result[:pet], status: :created
         else
-          render json: { errors: 'Invalid pet type' }, status: :unprocessable_entity
+          render json: { errors: result[:errors] }, status: :unprocessable_entity
         end
       end
 
